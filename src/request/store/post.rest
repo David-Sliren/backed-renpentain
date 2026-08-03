@@ -1,0 +1,16 @@
+@default_path=http://127.0.0.1:8000/store
+
+### store
+POST {{default_path}}
+Content-Type: application/json
+
+{
+    "id": 1,
+    "name": "sliren store",
+    "articles": [{
+        "id": 1,
+        "name": "Portatil gamer",
+        "count": 2,
+        "buy": true
+    }]
+}

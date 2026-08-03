@@ -1,0 +1,7 @@
+@default_path=http://127.0.0.1:8000/store
+@id=4
+### store
+GET {{default_path}}
+
+### for id
+GET {{default_path}}/{{id}}
