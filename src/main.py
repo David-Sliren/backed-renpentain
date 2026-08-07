@@ -1,8 +1,23 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
-from routes.store import store_router
+from src.core.db.client import client, init_db
+from src.features.store.routes import store_router
 
-app = FastAPI()
+
+@asynccontextmanager
+async def lifeSpan(app: FastAPI):
+    await init_db()
+
+    print("🚀 init database")
+    yield
+
+    await client.close()
+    print("🔒 close database")
+
+
+app = FastAPI(lifespan=lifeSpan)
 
 app.include_router(store_router)
 

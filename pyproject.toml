@@ -1,6 +1,6 @@
 [project]
 name = "my-app"
-version = "0.1.0"
+version = "0.1.1"
 description = "Add your description here"
 readme = "README.md"
 authors = [
@@ -8,17 +8,28 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "beanie>=2.1.0",
     "fastapi[standard]>=0.141.1",
-    "motor>=3.7.1",
     "pydantic>=2.13.4",
     "pydantic-settings>=2.14.2",
     "pyjwt[crypto]>=2.13.0",
+    "pymongo>=4.17.0",
 ]
 
 [project.scripts]
+initi = "main:main"
 
 [tool.uv]
 package=false
+
+[tool.vercel]
+entrypoint = "src.main:app"
+
+[tool.taskipy.tasks]
+dev = "fastapi dev src/main.py"
+start = "fastapi run src/main.py"
+lint = "ruff check ."
+format = "ruff format ."
 
 [build-system]
 requires = ["uv_build>=0.12.0,<0.13.0"]
@@ -27,4 +38,5 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "ruff>=0.16.1",
+    "taskipy>=1.14.1",
 ]

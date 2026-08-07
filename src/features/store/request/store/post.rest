@@ -5,12 +5,7 @@ POST {{default_path}}
 Content-Type: application/json
 
 {
-    "id": 1,
     "name": "sliren store",
-    "articles": [{
-        "id": 1,
-        "name": "Portatil gamer",
-        "count": 2,
-        "buy": true
-    }]
+    "age": "sliren store"
+
 }

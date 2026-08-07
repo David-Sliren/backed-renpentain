@@ -1,0 +1,29 @@
+@default_path=http://127.0.0.1:8000/store
+
+### initial
+@id=1
+@name="papitas fritas"
+
+PATCH {{default_path}}/{{id}}
+Content-Type: application/json
+
+{
+    "id": {{id}}, 
+    "name": {{name}}
+}
+
+### articles
+@id=1
+@name="papitas fritas"
+@count=2
+@buy=false
+
+PATCH {{default_path}}/{{id}}/articles
+Content-Type: application/json
+
+{
+    "id": {{id}}, 
+    "name": {{name}},
+    "count": {{count}},
+    "buy": {{buy}}
+}
